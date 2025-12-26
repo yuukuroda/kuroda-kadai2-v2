@@ -59,11 +59,11 @@
                         <label>
                             <input type="checkbox" name="season_ids[]" value="{{ $season->id }}"
                                 {{ $product->seasons->contains($season->id) ? 'checked' : '' }}>
-                            {{ $season->content }}
+                            {{ $season->name }}
                         </label>
                         @endforeach
                         <div class="form__error">
-                            @error('seasons')
+                            @error('season_ids')
                             {{ $message }}
                             @enderror
                         </div>

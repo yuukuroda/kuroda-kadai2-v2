@@ -106,10 +106,10 @@ class ProductsTableSeeder extends Seeder
             if (isset($item['seasons'])) {
                 foreach ($item['seasons'] as $seasonName) {
                     // seasonsテーブルからcontent（春、夏など）が一致するIDを取得
-                    $seasonId = DB::table('seasons')->where('content', $seasonName)->value('id');
+                    $seasonId = DB::table('seasons')->where('name', $seasonName)->value('id');
 
                     if ($seasonId) {
-                        DB::table('season_product')->insert([
+                        DB::table('product_season')->insert([
                             'product_id' => $productId,
                             'season_id'  => $seasonId,
                         ]);

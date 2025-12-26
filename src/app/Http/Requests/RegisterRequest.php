@@ -26,11 +26,11 @@ class RegisterRequest extends FormRequest
         if ($this->input('action') === 'back') {
             return [];
         }
-        $imageRule = $this->isMethod('POST') ? 'required|mimes:jpeg,png' : 'nullable|mimes:jpeg,png';
+        
         return [
             'name' => ['required'],
             'price' => ['required', 'integer','max:10000'],
-            'image' => $imageRule,
+            'image' => ['required', 'mimes:jpeg,png'],
             'season_ids' => ['required'],
             'description' => ['required', 'max:120']
         ];

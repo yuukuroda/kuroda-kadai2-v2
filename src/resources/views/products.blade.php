@@ -9,7 +9,7 @@
     <div class="product__heading">
         <!-- 商品一覧 -->
         <div class="Product__title">
-            <h2>商品一覧</h2>
+            <h1>商品一覧</h1>
         </div>
         <!-- ＋商品を追加 -->
         <div class="addition__button">
@@ -42,7 +42,7 @@
                     <select class="select__order" name="sort" onchange="this.form.submit()">
                         <option value="" disabled selected>価格で並び替え</option>
                         <option value="high" {{ request('sort') == 'high' ? 'selected' : '' }}>高い順に表示</option>
-                        <option value="low" {{ request('sort') == 'low' ? 'selected' : '' }}>安い順に表示</option>
+                        <option value="low" {{ request('sort') == 'low' ? 'selected' : '' }}>低い順に表示</option>
                     </select>
                 </div>
             </form>

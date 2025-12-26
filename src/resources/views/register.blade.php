@@ -64,7 +64,7 @@
                 @foreach ($seasons as $season)
                 <label class="season__box">
                     <input type="checkbox" name="season_ids[]" value="{{ $season->id }}" {{ in_array($season->id, old('season_ids', [])) ? 'checked' : '' }}>
-                    {{ $season->content }}
+                    {{ $season->name }}
                 </label>
                 @endforeach
             </div>

@@ -15,10 +15,10 @@ class SeasonsTableSeeder extends Seeder
     public function run()
     {
         $seasons = [
-            ['content' => '春'],
-            ['content' => '夏'],
-            ['content' => '秋'],
-            ['content' => '冬']
+            ['name' => '春'],
+            ['name' => '夏'],
+            ['name' => '秋'],
+            ['name' => '冬']
         ];
         DB::table('seasons')->insert($seasons);
     }
