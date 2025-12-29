@@ -13,8 +13,13 @@ use App\Http\Controllers\ProductController;
 |
 */
 
-Route::get('/products', [ProductController::class, 'products'])->name('products.index');
-Route::get('/products/register', [ProductController::class, 'register']);
+Route::middleware('auth')->group(function () {
+    Route::get('/products', [ProductController::class, 'products'])->name('products.index');
+});
+
+// Route::get('/products', [ProductController::class, 'products'])->name('products.index');
+
+Route::get('/products/create', [ProductController::class, 'create']);
 Route::post('/products', [ProductController::class, 'store']);
 
 Route::get('/products/search', [ProductController::class, 'search']);

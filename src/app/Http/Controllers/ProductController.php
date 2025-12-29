@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\ProductRequest;
 use App\Models\Product;
 use App\Models\Season;
 
@@ -18,15 +18,15 @@ class ProductController extends Controller
         return view('products', compact('products', 'seasons'));
     }
 
-    public function register()
+    public function create()
     {
         $seasons = Season::all();
 
-        return view('register', compact('seasons'));
+        return view('create', compact('seasons'));
     }
 
 
-    public function store(RegisterRequest $request)
+    public function store(ProductRequest $request)
     {
         if ($request->input('action') == 'back') {
             return redirect('/products')->withInput();
@@ -73,7 +73,7 @@ class ProductController extends Controller
         return view('detail', compact('product','seasons'));
     }
 
-    public function update(RegisterRequest $request, $productId)
+    public function update(ProductRequest $request, $productId)
     {
         if ($request->input('action') === 'back') {
             return redirect('/product')->withInput();
@@ -86,8 +86,6 @@ class ProductController extends Controller
         }
         $product->update($data);
 
-        // 6. 季節（中間テーブル）のリレーションを同期
-        // チェックボックス（season_ids）が送信されていれば同期、なければ全削除
         if ($request->has('season_ids')) {
             $product->seasons()->sync($request->season_ids);
         } else {
@@ -101,6 +99,8 @@ class ProductController extends Controller
 
         return redirect('/products');
     }
+
+
 
 }
 

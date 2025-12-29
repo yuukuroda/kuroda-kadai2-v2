@@ -13,7 +13,7 @@
         </div>
         <!-- ＋商品を追加 -->
         <div class="addition__button">
-            <a href="/products/register" class="addition__button-link">
+            <a href="/products/create" class="addition__button-link">
                 <button class="addition__button-submit" type="button">＋商品を追加</button>
             </a>
         </div>
@@ -57,7 +57,7 @@
                     </p>
                     @elseif(request('sort') === 'low')
                     <p class="modal-form__text">
-                        安い順に表示
+                        低い順に表示
                         <a href="{{ url()->current() . '?' . http_build_query(request()->except('sort')) }}" class="modal__close-btn">×</a>
                     </p>
                     @endif
